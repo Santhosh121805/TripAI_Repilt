@@ -59,12 +59,12 @@ export default function Landing({ onStartChat }: LandingProps) {
           </Badge>
           
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-            TripAI – Your Smart Travel Companion
+            Stop Opening Multiple Tabs
           </h1>
           
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
-            Book flights, hotels, trains, buses, and cabs with just your voice. 
-            AI-powered, accessible, and effortless.
+            Get all your travel options – flights, hotels, trains, buses, and cabs – with a single voice prompt or text query. 
+            No more switching between MakeMyTrip, RedBus, IRCTC, Uber, and Goibibo.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
@@ -104,9 +104,10 @@ export default function Landing({ onStartChat }: LandingProps) {
       <section className="py-20 px-4 bg-background">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">All Your Travel Needs in One Place</h2>
+            <h2 className="text-4xl font-bold mb-4">One Voice Prompt. All Your Travel Choices.</h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Search and book across multiple platforms with intelligent AI assistance
+              Simply ask "Take me to Goa next weekend" and TripAI instantly searches flights, hotels, trains, and buses – 
+              all without opening a single tab. Just speak or type, and we'll do the rest.
             </p>
           </div>
 
@@ -259,9 +260,9 @@ export default function Landing({ onStartChat }: LandingProps) {
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
                 <Zap className="h-8 w-8 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Lightning Fast</h3>
+              <h3 className="text-xl font-semibold mb-2">No More Tab Stress</h3>
               <p className="text-muted-foreground">
-                Get results in seconds with AI-powered search across all platforms
+                One search finds all options. Stop juggling between MakeMyTrip, RedBus, IRCTC, Uber, and Goibibo tabs.
               </p>
             </div>
 
@@ -292,10 +293,11 @@ export default function Landing({ onStartChat }: LandingProps) {
       <section className="py-20 px-4 bg-primary text-primary-foreground">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Ready to Transform Your Travel Planning?
+            Say Goodbye to Multiple Browser Tabs
           </h2>
           <p className="text-xl mb-8 opacity-90">
-            Join thousands using TripAI to book smarter, faster, and easier.
+            Just speak or type your travel plans. TripAI searches everything in seconds – 
+            flights, hotels, trains, buses, and cabs. All your choices, one simple conversation.
           </p>
           <Button 
             size="lg" 
