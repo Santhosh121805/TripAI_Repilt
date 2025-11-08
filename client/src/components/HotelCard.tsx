@@ -19,8 +19,9 @@ interface HotelCardProps {
 
 export default function HotelCard({ hotel }: HotelCardProps) {
   const handleBook = () => {
-    // todo: remove mock functionality - Open actual booking URL
-    window.open(hotel.bookingUrl, '_blank');
+    // todo: remove mock functionality - Open actual Goibibo hotel booking page
+    const bookingUrl = `https://www.goibibo.com/hotels/hotels-in-${hotel.location.toLowerCase().replace(/ /g, '-')}/`;
+    window.open(bookingUrl, '_blank');
     console.log('Booking hotel:', hotel.name);
   };
 

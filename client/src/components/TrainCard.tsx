@@ -22,9 +22,10 @@ interface TrainCardProps {
 
 export default function TrainCard({ train }: TrainCardProps) {
   const handleBook = () => {
-    // todo: remove mock functionality - Open actual IRCTC booking URL
-    window.open(train.bookingUrl, '_blank');
-    console.log('Booking train:', train.name);
+    // todo: remove mock functionality - Open actual IRCTC booking page with train number
+    const bookingUrl = `https://www.irctc.co.in/nget/train-search`;
+    window.open(bookingUrl, '_blank');
+    console.log('Booking train:', train.name, train.number);
   };
 
   return (

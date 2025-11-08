@@ -22,8 +22,9 @@ interface BusCardProps {
 
 export default function BusCard({ bus }: BusCardProps) {
   const handleBook = () => {
-    // todo: remove mock functionality - Open actual RedBus booking URL
-    window.open(bus.bookingUrl, '_blank');
+    // todo: remove mock functionality - Open actual RedBus booking page with route
+    const bookingUrl = `https://www.redbus.in/bus-tickets/${bus.from.toLowerCase().replace(/ /g, '-')}-to-${bus.to.toLowerCase().replace(/ /g, '-')}`;
+    window.open(bookingUrl, '_blank');
     console.log('Booking bus:', bus.operator);
   };
 

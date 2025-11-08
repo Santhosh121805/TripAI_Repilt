@@ -21,8 +21,9 @@ interface FlightCardProps {
 
 export default function FlightCard({ flight }: FlightCardProps) {
   const handleBook = () => {
-    // todo: remove mock functionality - Open actual booking URL
-    window.open(flight.bookingUrl, '_blank');
+    // todo: remove mock functionality - Open actual MakeMyTrip flight booking page
+    const bookingUrl = `https://www.makemytrip.com/flight/search?itinerary=${flight.from}-${flight.to}-${new Date().toISOString().split('T')[0]}&tripType=O&paxType=A-1_C-0_I-0&intl=false&cabinClass=E`;
+    window.open(bookingUrl, '_blank');
     console.log('Booking flight:', flight.airline);
   };
 

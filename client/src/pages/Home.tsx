@@ -1,17 +1,19 @@
 import { useState } from "react";
-import Hero from "@/components/Hero";
+import Auth from "./Auth";
+import Landing from "./Landing";
 import ChatInterface from "./ChatInterface";
 
 export default function Home() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [showChat, setShowChat] = useState(false);
 
-  if (showChat) {
-    return <ChatInterface />;
+  if (!isAuthenticated) {
+    return <Auth onAuthenticated={() => setIsAuthenticated(true)} />;
   }
 
-  return (
-    <div className="min-h-screen">
-      <Hero onGetStarted={() => setShowChat(true)} />
-    </div>
-  );
+  if (showChat) {
+    return <ChatInterface onBack={() => setShowChat(false)} />;
+  }
+
+  return <Landing onStartChat={() => setShowChat(true)} />;
 }

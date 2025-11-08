@@ -20,8 +20,11 @@ interface CabCardProps {
 
 export default function CabCard({ cab }: CabCardProps) {
   const handleBook = () => {
-    // todo: remove mock functionality - Open actual Uber/OLA booking URL
-    window.open(cab.bookingUrl, '_blank');
+    // todo: remove mock functionality - Open actual Uber/OLA app or web booking
+    const bookingUrl = cab.provider.toLowerCase() === 'uber' 
+      ? 'https://m.uber.com/looking'
+      : 'https://book.olacabs.com/';
+    window.open(bookingUrl, '_blank');
     console.log('Booking cab:', cab.provider);
   };
 

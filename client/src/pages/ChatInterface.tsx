@@ -36,7 +36,11 @@ interface TravelResult {
   data: FlightData | HotelData | TrainData | BusData | CabData;
 }
 
-export default function ChatInterface() {
+interface ChatInterfaceProps {
+  onBack?: () => void;
+}
+
+export default function ChatInterface({ onBack }: ChatInterfaceProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const [selectedMode, setSelectedMode] = useState<TravelMode>("all");
@@ -244,7 +248,7 @@ export default function ChatInterface() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => window.location.reload()}
+            onClick={() => onBack ? onBack() : window.location.reload()}
             data-testid="button-back"
           >
             <ArrowLeft className="h-5 w-5" />
