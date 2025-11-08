@@ -1,0 +1,185 @@
+🧠 TripAI – The All-in-One Smart Travel Companion 🌍✈️
+“Book smarter, faster, and with a voice — because travel should be effortless for everyone.”
+💡 What It Does
+
+TripAI is an AI-powered multimodal travel assistant that helps users plan and book flights, trains, buses, cabs, and hotels — all from a single conversational interface.
+No more juggling 5 different apps — just tell TripAI what you need in natural language or voice, and it finds the best option instantly.
+
+🗣️ “Find me the cheapest flight from Mumbai to Delhi tomorrow morning.”
+🧏 “Vibrate when you find a confirmed train ticket.”
+🎤 “Book a cab to the airport.”
+
+TripAI understands you, responds intelligently, and lets you book directly on real platforms.
+
+🚀 Key Features
+🤖 AI-Powered Query Understanding
+
+Uses Groq LLaMA 3 API to parse natural language queries.
+
+Automatically detects what the user wants: flights, trains, hotels, or cabs.
+
+Converts cities → airport codes, matches travel dates, and fetches real-time results.
+
+🧭 Real-Time Travel Search
+
+Flights: Live Amadeus API integration (real prices, durations, routes).
+
+Trains, Buses, Cabs: Placeholder APIs with clickable “Book Now” links that redirect to real platforms like IRCTC, RedBus, OLA, Uber.
+
+Hotels: Smart mock data with direct links to MakeMyTrip and Goibibo.
+
+🗣️ Voice + Accessibility
+
+Built-in speech recognition for hands-free usage.
+
+Haptic vibration feedback for visually impaired users.
+
+Accessible UI that responds with sound/vibration cues for search completion.
+
+🎯 Smart Filtering
+
+When you say:
+
+“Show me only flights” → displays flight results only
+
+“I need a hotel near Chennai Airport” → hotel mode only
+
+“Get me a bus to Goa” → auto-switches to bus mode
+
+No clutter, just relevant options.
+
+🔐 Google Sign-In (No Firebase Needed)
+
+Lightweight Google OAuth integration (client-side only)
+
+Allows personalized results (recent searches, preferences).
+
+💬 Beautiful Chat-Based UI
+
+WhatsApp-style interface built using React + Tailwind + shadcn/ui
+
+Real-time typing effect + smooth animations
+
+Dynamic “Result Cards” showing key details (price, duration, stopovers, links).
+
+⚙️ Tech Stack
+🧩 Frontend
+
+React (TypeScript + Vite)
+
+Wouter Router for lightweight navigation
+
+TailwindCSS + shadcn/ui for elegant responsive design
+
+SpeechRecognition API for voice input
+
+Vibration API for haptic feedback
+
+🔧 Backend
+
+Node.js + Express + TypeScript
+
+Groq API (LLaMA 3) → Natural language understanding
+
+Amadeus API → Live flight data
+
+Custom Aggregator → Generates booking URLs dynamically
+
+Cross-Env + dotenv for safe environment management
+
+🔑 Environment Variables (.env)
+NODE_ENV=development
+AMADEUS_CLIENT_ID=your_key
+AMADEUS_CLIENT_SECRET=your_secret
+GROQ_API_KEY=your_groq_key
+
+🎨 Why It’s Unique
+Problem	Our Solution
+Multiple travel apps for every mode	Unified AI chat for all travel types
+Hard for visually impaired users	Speech & haptic interaction
+Complicated booking process	One-click “Book Now” links
+Text-only assistants	Real-time multimodal (text + voice + vibration)
+Overwhelming info	Minimal, conversational results (one best option)
+
+💡 TripAI isn’t just smart — it’s inclusive.
+
+👩‍🦽 Why It Matters
+
+India has over 40 million visually or physically impaired citizens who struggle with travel apps.
+TripAI’s voice-first interface and vibration feedback ensure everyone can plan trips effortlessly.
+
+This project demonstrates that AI can simplify, not complicate, accessibility.
+
+🧠 How It Works (Flow)
+graph TD
+A[User Query/Text/Voice] --> B[Groq AI - Parse Intent]
+B --> C{Travel Type?}
+C -->|Flight| D[Fetch Live Flights (Amadeus)]
+C -->|Train| E[IRCTC Link Generator]
+C -->|Bus| F[RedBus Link Generator]
+C -->|Hotel| G[Mock API + Booking Link]
+C -->|Cab| H[OLA/Uber Redirect]
+D & E & F & G & H --> I[ResultCard Display]
+I --> J[Book Now → Redirect to Platform]
+
+💰 Future Scope
+
+Price prediction using ML models
+
+Eco Mode – Suggest lowest carbon routes
+
+Smart itinerary builder (multi-city)
+
+Trip wallet for managing bookings and expenses
+
+Personal AI concierge (like “Jarvis for travel”)
+
+🧩 Example User Queries
+
+“Get me a bus from Bangalore to Coimbatore tonight.”
+“Find the cheapest flight to Delhi tomorrow morning.”
+“Hotels near Goa beach under ₹3000.”
+“Book me a cab from Airport to MG Road.”
+
+🧠 Why Judges Will Love It
+
+✅ Combines AI + Accessibility + Real-world integration
+✅ Built completely on Replit (no Firebase or external hosting)
+✅ Live APIs prove technical execution
+✅ Solves a mass-market Indian problem
+✅ Visually stunning, usable, and human-first design
+
+🧾 Demo Script (for Presentation)
+
+🗣️ Start with: “Hey TripAI, get me from Bangalore to Goa tomorrow under ₹4000.”
+
+⚡ Watch instant flight result card appear with “Book on MakeMyTrip” button.
+
+🎤 Activate voice: “Show me hotels near the airport.”
+
+💬 It switches modes, vibrates when found, and displays nearby hotels.
+
+🧏 Vibrates again on result — accessibility mode success.
+
+😎 Close with: “TripAI — because travel should listen to everyone.”
+
+⚡ How to Run (on Replit)
+
+Add your API keys to .env
+
+Run npm install
+
+Start both servers:
+
+npm run dev
+
+
+Open the provided Replit URL → Enjoy your AI-powered travel assistant.
+
+🏆 Goal
+
+To prove that AI + Accessibility + Real Data can reshape how India books travel — not by building another booking site, but by building a smart travel companion.
+
+✨ Tagline
+
+“TripAI – The travel buddy that listens, speaks, and helps everyone move.”
