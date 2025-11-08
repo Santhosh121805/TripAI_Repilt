@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SiGoogle } from "react-icons/si";
 import { Plane, Sparkles } from "lucide-react";
+import GoogleSignIn from "@/components/GoogleSignIn";
 
 interface AuthProps {
   onAuthenticated: () => void;
@@ -16,12 +17,9 @@ export default function Auth({ onAuthenticated }: AuthProps) {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
 
-  const handleGoogleAuth = () => {
-    // todo: remove mock functionality - Implement real Google OAuth
-    console.log('Google authentication clicked');
-    setTimeout(() => {
-      onAuthenticated();
-    }, 500);
+  const handleGoogleAuth = (user: { id: string; username: string }) => {
+    console.log('Google authentication successful:', user);
+    onAuthenticated();
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -48,15 +46,7 @@ export default function Auth({ onAuthenticated }: AuthProps) {
         </div>
 
         <div className="space-y-6">
-          <Button
-            variant="outline"
-            className="w-full gap-2 h-12"
-            onClick={handleGoogleAuth}
-            data-testid="button-google-auth"
-          >
-            <SiGoogle className="h-5 w-5" />
-            Continue with Google
-          </Button>
+          <GoogleSignIn onSignIn={handleGoogleAuth} />
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">

@@ -1,8 +1,26 @@
 import express, { type Request, Response, NextFunction } from "express";
+import session from "express-session";
+import MemoryStoreFactory from "memorystore";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
 const app = express();
+
+// session store (memorystore) — currently used in-memory for simplicity
+const MemoryStore = MemoryStoreFactory(session);
+
+// Session middleware: required to create server-side sessions after OAuth
+app.use(session({
+  secret: process.env.SESSION_SECRET || "dev-session-secret",
+  resave: false,
+  saveUninitialized: false,
+  store: new MemoryStore({ checkPeriod: 86400000 }),
+  cookie: {
+    secure: false, // set to true when running over HTTPS
+    httpOnly: true,
+    sameSite: "lax",
+  },
+}));
 
 declare module 'http' {
   interface IncomingMessage {
@@ -71,11 +89,19 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
+  // On some platforms (notably Windows) the `reusePort` option is not
+  // supported and causes an ENOTSUP error. Only enable it on non-Windows
+  // platforms where it's supported.
+  const listenOptions: any = {
     port,
     host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
+  };
+
+  if (process.platform !== "win32") {
+    listenOptions.reusePort = true;
+  }
+
+  server.listen(listenOptions, () => {
     log(`serving on port ${port}`);
   });
 })();
