@@ -1,4 +1,4 @@
-# 🌍 TripAI - Your Ultimate Smart Travel Companion
+# 🌍 TripAI - Your Ultimate Smart Travel Companion  live link - https://tripai-repilt.onrender.com/
 
 <div align="center">
 
